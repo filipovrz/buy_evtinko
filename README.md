@@ -1,3 +1,5 @@
+﻿> Сейф 5.12.2026: `G:\Projects\sell_app` става `G:\Projects\sell_app`. Копие: `G:\_SAFE_ALL_Pgojects_2026-12-05\Pgojects\sell_app`. Виж `SAVE.md`.
+
 # Buy Software — Auctions Evtinko Ltd.
 
 Дигитален магазин за **софтуер, апликации, приложения и файлове** с платено изтегляне и автоматично одобрение след онлайн плащане.
@@ -31,6 +33,18 @@
 - **Prisma** + SQLite (лесно за старт; може MySQL/PostgreSQL в продукция)
 - **NextAuth** (credentials)
 - **Stripe / PayPal / ePay.bg** интеграции
+
+---
+
+## Deploy (Coolice)
+
+Пълен пакет и инструкции: **`DEPLOY.md`** и папка **`deploy/`**.
+
+- ZIP за качване: `deploy/dist/sell_app-HOST.zip` (`npm run pack:host`)
+- За Филип: `deploy/host/НАПРАВИ-САМО-ТОВА.txt`
+- Ключове: `deploy/КЛЮЧОВЕ-КАКВО-ТРЯБВА.txt`
+
+Домейнът **DNS + SSL вече са OK**; сайтът е **403**, докато не се качи пакетът.
 
 ---
 

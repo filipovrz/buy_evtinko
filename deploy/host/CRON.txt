@@ -1,0 +1,8 @@
+Buy Software — KEEP-ALIVE (Coolice crontab)
+
+1) Отвори Coolice → Cron Jobs
+2) Добави всяка минута:
+
+* * * * * bash /home/evtinkof/domains/buy-software.evtinko-bg.com/public_html/KEEP-ALIVE.sh
+
+(По желание бекъп на uploads на всеки 6 часа — отделно, когато има реални файлове.)

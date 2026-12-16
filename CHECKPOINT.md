@@ -1,46 +1,47 @@
-# CHECKPOINT — Buy Software
+﻿# CHECKPOINT — Buy Software
 
 **Проект:** buy-software.evtinko-bg.com  
 **Марка:** Auctions Evtinko Ltd.  
 **Репо:** https://github.com/filipovrz/buy_evtinko  
-**Дата:** 2026-07-21 (сейф / почивка)
+**Дата:** 16 декември 2026, ~04:25 (Europe/Sofia, UTC+2)
 
 ---
 
-## Статус: запазено — почивка
+## Статус: deploy пакет готов — чака Coolice upload
 
-Работещ магазин + SUPERADMIN / права на админи + EUR/BGN dual price.
+### Инфраструктура (проверено)
 
-### Готово към този сейф
+| Проверка | Резултат |
+|----------|----------|
+| DNS `buy-software.evtinko-bg.com` → 212.5.51.47 | OK |
+| SSL (SAN включва домейна) | OK |
+| HTTPS съдържание | **403** — няма качено приложение |
+| SSH от тази машина | **НЕ** (няма private key) |
+| Stripe / PayPal / ePay / SMTP ключове | **липсват** |
 
-| Област | Статус |
-|--------|--------|
-| Магазин / checkout / guest | OK |
-| Плащания Stripe/PayPal/ePay + DEMO | OK |
-| Админ CRUD (products/categories/users/messages) | OK |
-| **SUPERADMIN** + админи с грануларни права | OK |
-| Админ профил (име/парола) + 2FA | OK |
-| Админ UI следва EN/BG locale | OK |
-| Email verify + известия | OK |
-| Цени: EUR + по-малка BGN в скоби (×1.95583 до 31.12.2026) | OK |
-| Валута EUR (+ BGN / USD switcher) | OK |
-| i18n EN primary / BG | OK |
-| Документи md + Office 2003 .doc | OK |
-| GitHub | push при този сейф |
+### Готово в кода / пакета
 
-### Следващ път
+- Deploy пакет: `deploy/dist/sell_app-HOST.zip` (+ `npm run pack:host`)
+- MySQL Prisma schema: `deploy/host/schema.prisma.mysql`
+- INSTALL / RESTART / KEEP-ALIVE + `.htaccess` (порт **3017**)
+- `.env.production.example` + `DEPLOY.md` + инструкции за Филип
+- `/api/health` + Next.js `output: "standalone"`
+- Локален prod smoke: health=200, home=200, **демо плащане OK** (`EV-20261216-4JQU05`)
 
-1. Хостинг / DNS / SSL  
-2. Реални ключове (плащания, SMTP, OAuth)  
-3. Реални продуктови файлове  
-4. Deploy  
+### Блокери за „на живо“
+
+1. Качване през Coolice (File Manager + Terminal) — виж `deploy/host/НАПРАВИ-САМО-ТОВА.txt`
+2. MySQL база/потребител `evtinkof_buysoftware` в Coolice
+3. Реални платежни ключове (до тогава DEMO=true)
 
 ### Достъп локално
 
-- Сайт: http://localhost:3000  
-- Superadmin: `admin@evtinko-bg.com` / `ChangeMeAdmin123!`  
-- Без SMTP: писма в `data/mail-outbox/`
+- http://localhost:3000 (dev) / standalone smoke на :3017
+- Superadmin seed: `admin@evtinko-bg.com` / смени паролата преди прод!
 
-### Office сейфове
+### Следващо
 
-`docs/office2003/README.doc`, `TODO.doc`, `CHECKPOINT.doc`, `CHAT_HISTORY.doc`
+1. Филип: MySQL + upload ZIP + paste INSTALL блока  
+2. Cron KEEP-ALIVE  
+3. Тест на https://buy-software.evtinko-bg.com/api/health  
+4. Реални ключове → DEMO=false → тест с малка сума

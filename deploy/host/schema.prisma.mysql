@@ -1,0 +1,252 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Production Coolice — MySQL
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  passwordHash  String?   @db.Text
+  image         String?   @db.Text
+  role          String    @default("CUSTOMER")
+  permissions   String?   @db.Text
+  phone         String?
+  company       String?
+  locale        String    @default("en")
+  totpSecret    String?
+  totpEnabled   Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts      Account[]
+  sessions      Session[]
+  orders        Order[]
+  reviews       Review[]
+  wishlists     Wishlist[]
+  passwordResets PasswordResetToken[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Category {
+  id           String    @id @default(cuid())
+  name         String
+  slug         String    @unique
+  description  String?   @db.Text
+  translations String?   @db.Text
+  sortOrder    Int       @default(0)
+  createdAt    DateTime  @default(now())
+  products     Product[]
+}
+
+model Product {
+  id              String   @id @default(cuid())
+  name            String
+  slug            String   @unique
+  shortDesc       String   @db.Text
+  description     String   @db.LongText
+  price           Float
+  compareAtPrice  Float?
+  currency        String   @default("EUR")
+  type            String   @default("SOFTWARE")
+  platform        String?
+  version         String?
+  fileName        String?
+  filePath        String?  @db.Text
+  fileSize        Int?
+  mimeType        String?
+  translations    String?  @db.LongText
+  coverImage      String?  @db.Text
+  gallery         String?  @db.LongText
+  features        String?  @db.LongText
+  requirements    String?  @db.Text
+  licenseType     String   @default("SINGLE")
+  stock           Int?
+  isActive        Boolean  @default(true)
+  isFeatured      Boolean  @default(false)
+  downloadLimit   Int      @default(5)
+  categoryId      String?
+  metaTitle       String?
+  metaDescription String?  @db.Text
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  category   Category?    @relation(fields: [categoryId], references: [id])
+  orderItems OrderItem[]
+  reviews    Review[]
+  wishlists  Wishlist[]
+}
+
+model Order {
+  id              String   @id @default(cuid())
+  orderNumber     String   @unique
+  userId          String?
+  guestEmail      String?
+  guestName       String?
+  status          String   @default("PENDING")
+  paymentMethod   String?
+  paymentId       String?
+  paymentStatus   String   @default("PENDING")
+  subtotal        Float
+  tax             Float    @default(0)
+  total           Float
+  currency        String   @default("EUR")
+  invoiceCompany  String?
+  invoiceBulstat  String?
+  invoiceAddress  String?  @db.Text
+  invoiceNumber   String?
+  invoicePath     String?  @db.Text
+  emailSentAt     DateTime?
+  notes           String?  @db.Text
+  paidAt          DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user      User?       @relation(fields: [userId], references: [id])
+  items     OrderItem[]
+  downloads Download[]
+}
+
+model OrderItem {
+  id           String @id @default(cuid())
+  orderId      String
+  productId    String
+  productName  String
+  productSlug  String
+  unitPrice    Float
+  quantity     Int    @default(1)
+  licenseKey   String?
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id])
+}
+
+model Download {
+  id             String    @id @default(cuid())
+  orderId        String
+  productId      String
+  token          String    @unique
+  downloadCount  Int       @default(0)
+  maxDownloads   Int       @default(5)
+  expiresAt      DateTime
+  lastDownloadAt DateTime?
+  createdAt      DateTime  @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  productId  String
+  userId     String
+  rating     Int
+  title      String?
+  body       String?  @db.Text
+  isApproved Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model SiteSetting {
+  id    String @id @default(cuid())
+  key   String @unique
+  value String @db.Text
+}
+
+model Coupon {
+  id            String    @id @default(cuid())
+  code          String    @unique
+  discountType  String    @default("PERCENT")
+  discountValue Float
+  minOrder      Float?
+  maxUses       Int?
+  usedCount     Int       @default(0)
+  isActive      Boolean   @default(true)
+  expiresAt     DateTime?
+  createdAt     DateTime  @default(now())
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model ContactMessage {
+  id           String   @id @default(cuid())
+  name         String
+  email        String
+  subject      String
+  message      String   @db.Text
+  type         String   @default("INBOUND")
+  targetUserId String?
+  isRead       Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Wishlist {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  createdAt DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  token     String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

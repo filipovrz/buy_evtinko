@@ -1,0 +1,58 @@
+Buy Software — пускане на Coolice (копирай готовия блок)
+
+Публичен адрес: https://buy-software.evtinko-bg.com
+Папка на хоста: ~/domains/buy-software.evtinko-bg.com/public_html
+
+------------------------------------------------
+А) ПРЕДИ ТОВА В ПАНЕЛА (веднъж)
+------------------------------------------------
+1. Coolice → MySQL Databases
+   База: evtinkof_buysoftware
+   Потребител: evtinkof_buysoftware
+   Парола: (запиши я)
+   Свържи потребителя с базата (ALL PRIVILEGES).
+
+2. Качи файла sell_app-HOST.zip в:
+   domains/buy-software.evtinko-bg.com/public_html
+   (File Manager → Upload, или FTP)
+
+------------------------------------------------
+Б) COOLICE → Terminal — копирай ЦЯЛОТО по-долу
+   (смени само трите реда с паролите / секрета)
+------------------------------------------------
+
+cd ~/domains/buy-software.evtinko-bg.com/public_html
+unzip -o sell_app-HOST.zip
+sed -i 's/\r$//' INSTALL.sh RESTART.sh KEEP-ALIVE.sh 2>/dev/null || true
+export DB_PASS='СМЕНИ_MYSQL_ПАРОЛАТА'
+export ADMIN_PASS='СМЕНИ_СИЛНА_АДМИН_ПАРОЛА'
+export NEXTAUTH_SECRET='СМЕНИ_ДЪЛЪГ_СЛУЧАЕН_НИЗ'
+bash INSTALL.sh
+
+------------------------------------------------
+В) ПРОВЕРКА
+------------------------------------------------
+Отвори: https://buy-software.evtinko-bg.com/api/health
+Трябва да пише: {"ok":true,...}
+
+Админ: https://buy-software.evtinko-bg.com/admin
+Имейл: admin@evtinko-bg.com
+Парола: тази от ADMIN_PASS
+
+Тест плащане без карта: Checkout → „Демо плащане“
+(работи докато ENABLE_DEMO_PAYMENTS=true)
+
+------------------------------------------------
+Г) CRON (за да не „заспива“ сайта)
+------------------------------------------------
+Виж CRON.txt — добави KEEP-ALIVE всяка минута.
+
+------------------------------------------------
+РЕСТАРТ след качване на нови файлове
+------------------------------------------------
+Coolice Terminal → копирай:
+
+cd ~/domains/buy-software.evtinko-bg.com/public_html && bash RESTART.sh
+
+Чакай: health=200 и OK — https://buy-software.evtinko-bg.com
+После в браузъра: Ctrl+F5

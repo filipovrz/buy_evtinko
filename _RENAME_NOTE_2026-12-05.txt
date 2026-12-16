@@ -1,0 +1,5 @@
+﻿05.12.2026 — сейф преди rename
+Тази папка след rename: G:\Projects\sell_app
+Корен: G:\Pgojects → G:\Projects
+Пълен списък: G:\Projects\SAVE_RENAME_2026-12-05.md (после G:\Projects\...)
+Recovery (не се мести): G:\RECOVERY_E_DISK\

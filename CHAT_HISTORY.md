@@ -23,7 +23,7 @@
 
 ### Асистент
 
-- Преглед на workspace `G:\Pgojects\sell_app` (празен) и GitHub репото (празно)
+- Преглед на workspace `G:\Projects\sell_app` (празен) и GitHub репото (празно)
 - Създаден Next.js 15 + Prisma + NextAuth дигитален магазин
 - Каталог, количка, guest checkout, акаунт, плащания (Stripe/PayPal/ePay/DEMO), download токени
 - Админ панел: продукти, цени, upload, поръчки, категории, купони, потребители, съобщения, настройки

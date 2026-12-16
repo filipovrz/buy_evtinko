@@ -24,7 +24,7 @@ export default function ChangePasswordPage() {
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     if (newPassword !== confirm) {
-      setError("Паролите не съвпадат");
+      setError(t.auth.passwordMismatch);
       return;
     }
     setLoading(true);

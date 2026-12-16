@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import Script from "next/script";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { getComingSoonConfig, isComingSoonExemptPath } from "@/lib/coming-soon";
 
 export const metadata: Metadata = {
   title: {
@@ -23,15 +27,32 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const h = await headers();
+  const pathname = h.get("x-pathname") || "/";
+  const comingSoon = await getComingSoonConfig();
+
+  if (comingSoon.enabled && !isComingSoonExemptPath(pathname)) {
+    redirect("/coming-soon");
+  }
+
+  const bareChrome = pathname === "/coming-soon" || pathname.startsWith("/coming-soon/");
+
   return (
     <html lang="en">
       <body className="flex min-h-screen flex-col antialiased">
         <Providers>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
+          {bareChrome ? (
+            children
+          ) : (
+            <>
+              <Header />
+              <main className="flex-1">{children}</main>
+              <Footer />
+            </>
+          )}
         </Providers>
+        <Script src="/i18n-account-fix.js" strategy="afterInteractive" />
       </body>
     </html>
   );

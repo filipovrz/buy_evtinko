@@ -2,46 +2,39 @@
 
 **Проект:** buy-software.evtinko-bg.com  
 **Марка:** Auctions Evtinko Ltd.  
-**Репо:** https://github.com/filipovrz/buy_evtinko  
-**Дата:** 16 декември 2026, ~04:25 (Europe/Sofia, UTC+2)
+**Дата:** 16 декември 2026, ~08:15 (Europe/Sofia, UTC+2)
 
 ---
 
-## Статус: deploy пакет готов — чака Coolice upload
+## Статус: i18n account hotfix + Coming Soon / EUR / SMTP live
 
-### Инфраструктура (проверено)
+### Превод (активен проблем → hotfix)
+- Симптом: `/account` беше хардкоднат на BG, докато Header/Footer следват `evtinko_locale` (EN) → смесен UI.
+- Локално (source): account + orders/downloads/wishlist/profile/password ползват `getServerDictionary` / `useI18n`.
+- Live hotfix (без нов ZIP): `FIX-I18N-ACCOUNT.sh`
+  - пише `/public/i18n-account-fix.js`
+  - inject в Footer/layout chunks
+  - string-patch на compiled `account/**/page.js` (BG→EN за SSR)
+- SSH на Coolice:
+  ```bash
+  cd ~/domains/buy-software.evtinko-bg.com/public_html
+  # качи FIX-I18N-ACCOUNT.sh от deploy/host/ (или paste съдържанието)
+  bash FIX-I18N-ACCOUNT.sh
+  ```
 
-| Проверка | Резултат |
-|----------|----------|
-| DNS `buy-software.evtinko-bg.com` → 212.5.51.47 | OK |
-| SSL (SAN включва домейна) | OK |
-| HTTPS съдържание | **403** — няма качено приложение |
-| SSH от тази машина | **НЕ** (няма private key) |
-| Stripe / PayPal / ePay / SMTP ключове | **липсват** |
+### Вече на живо
+- Порт: **3018** · `bash RESTART.sh`
+- Coming Soon: OFF (DB) + countdown от admin
+- SMTP: `buy@evtinko-bg.com` / nodemailer 7.0.13
+- EUR only
+- Админ: `admin@evtinko-bg.com` / `bcaYKxYVDnZMhwOy6kGa9AA9`
 
-### Готово в кода / пакета
+### Портове / URL
+- https://buy-software.evtinko-bg.com  
+- https://buy-software.evtinko-bg.com/api/health  
+- https://buy-software.evtinko-bg.com/account  
+- https://buy-software.evtinko-bg.com/admin/settings  
 
-- Deploy пакет: `deploy/dist/sell_app-HOST.zip` (+ `npm run pack:host`)
-- MySQL Prisma schema: `deploy/host/schema.prisma.mysql`
-- INSTALL / RESTART / KEEP-ALIVE + `.htaccess` (порт **3017**)
-- `.env.production.example` + `DEPLOY.md` + инструкции за Филип
-- `/api/health` + Next.js `output: "standalone"`
-- Локален prod smoke: health=200, home=200, **демо плащане OK** (`EV-20261216-4JQU05`)
-
-### Блокери за „на живо“
-
-1. Качване през Coolice (File Manager + Terminal) — виж `deploy/host/НАПРАВИ-САМО-ТОВА.txt`
-2. MySQL база/потребител `evtinkof_buysoftware` в Coolice
-3. Реални платежни ключове (до тогава DEMO=true)
-
-### Достъп локално
-
-- http://localhost:3000 (dev) / standalone smoke на :3017
-- Superadmin seed: `admin@evtinko-bg.com` / смени паролата преди прод!
-
-### Следващо
-
-1. Филип: MySQL + upload ZIP + paste INSTALL блока  
-2. Cron KEEP-ALIVE  
-3. Тест на https://buy-software.evtinko-bg.com/api/health  
-4. Реални ключове → DEMO=false → тест с малка сума
+### ZIP (само ако трябва пълен redeploy)
+- `G:\Projects\sell_app-HOST\buy-software-public_html.zip`
+- Правило: промени по хоста през SSH; нов ZIP само ако няма друг начин

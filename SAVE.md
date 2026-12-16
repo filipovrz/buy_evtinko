@@ -1,5 +1,12 @@
 ﻿# SAVE — Buy Software
 
+## 2026-12-16 ~08:15 Europe/Sofia — account i18n hotfix
+
+- Source: `src/app/account/**` + dictionaries EN/BG + `public/i18n-account-fix.js`
+- Host script: `deploy/host/FIX-I18N-ACCOUNT.sh` (също в `G:\Projects\sell_app-HOST\`)
+- Live: Filip трябва да пусне `bash FIX-I18N-ACCOUNT.sh` в `public_html` и hard-refresh `/account`
+- Клон: `cursor/sell-app-deploy-coolice-6fed`
+
 ## 2026-12-16 ~04:25 Europe/Sofia — deploy пакет (Стъпка 3)
 
 - Клон: `cursor/sell-app-deploy-coolice-6fed`

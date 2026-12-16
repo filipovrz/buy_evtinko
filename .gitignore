@@ -61,3 +61,6 @@ next-env.d.ts
 
 # Accidental PowerShell dump
 System.Management.Automation.Internal.Host.InternalHost/
+
+# Local pause tree safes (not for git)
+_SAFE_*/

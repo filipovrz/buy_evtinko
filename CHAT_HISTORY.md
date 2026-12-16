@@ -177,9 +177,8 @@ EN translation incomplete (~10%); footer not translated. Make everything English
 ### Асистент — sync + сейф
 - Source: CS redirect OFF, layout Script (`cs-gate`, countdown, i18n-account), Settings default CS OFF
 - Docs: CHECKPOINT, README, TODO, SAVE, CHAT_HISTORY
-- Сейф копие: `G:\Projects\_SAFE_sell_app_2026-12-16`
-- Cursor store docs + internal backlog
-- След почивка ред: gate → rebuild → файлове → coupon/license/VAT docs → GDPR/SEO/reviews/newsletter; плащания last
+- Сейфове: `sell_app\_SAFE_2026-12-16`, `sell_app-HOST\_SAFE_2026-12-16`, `all_project_check` (007) — **не** в корена на Projects (грешката оправена)
+- След почивка ред: gate → rebuild → файлове → coupon/license/VAT → GDPR/SEO/reviews/newsletter; плащания last
 
 ### Статус при пауза
 - Live UP · countdown OK · демо плащания · почивка

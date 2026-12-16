@@ -13,13 +13,15 @@
 - CS redirect при OFF · `public/cs-gate.js` + countdown scripts · layout Script tags
 - Docs: CHECKPOINT / README / TODO / CHAT_HISTORY / този SAVE
 
-### Сейфове
+### Сейфове (поправени места)
 | Какво | Къде |
 |-------|------|
-| Копие на проекта (без node_modules/.next) | `G:\Projects\_SAFE_sell_app_2026-12-16` |
-| HOST ZIP (ако има) | `G:\Projects\sell_app-HOST\` |
-| Chat + backlog в Cursor store | `docs/sell-app-pause-2026-12-16.md` + `internal/sell-app-rest-backlog.md` |
-| Главен индекс Projects | `G:\Projects\SAVE.md` (допълнен) |
+| Копие на source (без node_modules/.next) | `G:\Projects\sell_app\_SAFE_2026-12-16\` |
+| HOST docs snapshot | `G:\Projects\sell_app-HOST\_SAFE_2026-12-16\` |
+| all_project_check | `checkpoints/checkpoint-007.md`, `chat-saves/chat-007-2026-12-16.md`, `plans/20-sell-app.md` |
+| Pause note в проекта | `docs/PAUSE-2026-12-16.md` |
+
+Глобалният `G:\Projects\SAVE.md` е **само** rename индекс — не се ползва за sell_app пауза.
 
 ### След почивка
 Всички точки от CHECKPOINT/TODO **без** реални Stripe/PayPal/ePay ключове (те за накрая).

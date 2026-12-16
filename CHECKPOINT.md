@@ -34,10 +34,11 @@
 - Account pages → i18n dictionaries
 - Paste: `deploy/host/PASTE-CS-GATE.txt`
 
-### Сейфове (тази пауза)
-- Проектен сейф: `G:\Projects\_SAFE_sell_app_2026-12-16`
-- Docs в Cursor store: виж `SAVE.md` / agent store `docs/`
-- Chat: `CHAT_HISTORY.md` + store chat save
+### Сейфове (тази пауза) — само в проектните папки
+- `G:\Projects\sell_app\` — CHECKPOINT/README/TODO/SAVE/CHAT + `_SAFE_2026-12-16\`
+- `G:\Projects\sell_app-HOST\` — ops + `_SAFE_2026-12-16\`
+- `G:\Projects\all_project_check\` — checkpoint-007, chat-007, plans/20-sell-app.md  
+  (**не** в корена `G:\Projects\_SAFE_…`)
 
 ---
 

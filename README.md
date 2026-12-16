@@ -36,15 +36,16 @@
 
 ---
 
-## Deploy (Coolice)
+## Deploy (Coolice) — live
 
-Пълен пакет и инструкции: **`DEPLOY.md`** и папка **`deploy/`**.
+- **URL:** https://buy-software.evtinko-bg.com · health `/api/health`
+- **Порт:** `3018` (`./server.js`, `.htaccess` → `127.0.0.1:3018`)
+- **Правило:** промени на хоста през SSH paste; **без** `npm`/`npx` на Coolice
+- Пакет / скриптове: **`DEPLOY.md`**, папка **`deploy/`**, ZIP при нужда: `G:\Projects\sell_app-HOST\`
+- Coming soon + countdown: Admin → Settings
+- Оперативен статус: **`CHECKPOINT.md`** · сейфове: **`SAVE.md`** · задачи: **`TODO.md`**
 
-- ZIP за качване: `deploy/dist/sell_app-HOST.zip` (`npm run pack:host`)
-- За Филип: `deploy/host/НАПРАВИ-САМО-ТОВА.txt`
-- Ключове: `deploy/КЛЮЧОВЕ-КАКВО-ТРЯБВА.txt`
-
-Домейнът **DNS + SSL вече са OK**; сайтът е **403**, докато не се качи пакетът.
+След почивката (16.12.2026): виж CHECKPOINT — без реални платежни ключове до края.
 
 ---
 

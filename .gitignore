@@ -54,3 +54,10 @@ next-env.d.ts
 
 # host upload zip staging
 /deploy/dist/
+
+# local install secrets (never commit)
+/deploy/host/.install-secrets.local.txt
+/deploy/host/СЕГА-*.txt
+
+# Accidental PowerShell dump
+System.Management.Automation.Internal.Host.InternalHost/

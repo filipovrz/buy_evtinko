@@ -1,0 +1,28 @@
+# Coolice SSH paste — /coming-soon redirects home when Coming soon is OFF
+# No npm. Restart not required.
+
+cd ~/domains/buy-software.evtinko-bg.com/public_html
+mkdir -p public
+cat > public/cs-gate.js <<'EOF'
+(function () {
+  if (typeof location === "undefined") return;
+  if (location.pathname.indexOf("/coming-soon") !== 0) return;
+  fetch("/api/public/site-status", { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (j && j.comingSoon === false) location.replace("/");
+    })
+    .catch(function () {});
+})();
+EOF
+
+INJECT='(function(){if(document.querySelector("script[data-cs-gate]"))return;var s=document.createElement("script");s.src="/cs-gate.js";s.defer=true;s.setAttribute("data-cs-gate","1");(document.body||document.documentElement).appendChild(s);})();'
+for f in .next/static/chunks/6510-f9cbb86d220226d1.js .next/static/chunks/app/layout-0deffddb78f68f32.js; do
+  [ -f "$f" ] || continue
+  grep -q 'data-cs-gate' "$f" || { printf '\n%s\n' "$INJECT" >> "$f"; echo "injected $f"; }
+done
+
+curl -sS -m 3 -o /dev/null -w "gate=%{http_code}\n" http://127.0.0.1:3018/cs-gate.js
+curl -sS -m 3 http://127.0.0.1:3018/api/public/site-status; echo
+curl -sS -m 3 -o /dev/null -w "home=%{http_code}\n" http://127.0.0.1:3018/
+echo "Done. Open https://buy-software.evtinko-bg.com/  — if you open /coming-soon with CS off, it should jump to home."

@@ -1,61 +1,20 @@
 "use client";
 
-import {
-  convertFromEur,
-  formatBgnCompact,
-  formatMoney,
-  isBgnDisplayAllowed,
-  type DisplayCurrency,
-} from "@/lib/currency";
-import { useCurrency } from "@/lib/use-currency";
+import { formatMoney } from "@/lib/currency";
 
 type Props = {
-  /** Amount in store currency (EUR) — set by admin */
+  /** Amount in EUR */
   amount: number;
   className?: string;
-  /** Show ≈ EUR when viewing BGN/USD */
+  /** @deprecated unused — EUR only */
   showEurHint?: boolean;
-  /**
-   * Show BGN in smaller parentheses next to EUR (until 31.12.2026).
-   * Default: on whenever dual-display window is active.
-   */
+  /** @deprecated unused — EUR only */
   showBgnHint?: boolean;
-  /** Force a display currency (skip cookie) */
-  force?: DisplayCurrency;
+  /** @deprecated unused — EUR only */
+  force?: "EUR";
 };
 
-/**
- * Client price: admin stores EUR; shoppers see EUR + auto BGN (1.95583) until end of 2026.
- * Currency switcher can still preview BGN/USD as primary.
- */
-export function Price({
-  amount,
-  className,
-  showEurHint = false,
-  showBgnHint,
-  force,
-}: Props) {
-  const { currency } = useCurrency();
-  const display = force || currency;
-  const value = convertFromEur(amount, display);
-  const primary = formatMoney(value, display);
-  const bgnAllowed = isBgnDisplayAllowed();
-  const withBgn = showBgnHint ?? bgnAllowed;
-
-  return (
-    <span className={className}>
-      {primary}
-      {withBgn && display === "EUR" && (
-        <span className="ml-1 text-[0.65em] font-normal leading-none text-ink-500">
-          ({formatBgnCompact(amount)})
-        </span>
-      )}
-      {showEurHint && display !== "EUR" && (
-        <span className="ml-1 text-[0.65em] font-normal leading-none opacity-70">
-          (≈ {formatMoney(amount, "EUR")}
-          {withBgn && display === "USD" ? ` · ${formatBgnCompact(amount)}` : ""})
-        </span>
-      )}
-    </span>
-  );
+/** Client price display — EUR only */
+export function Price({ amount, className }: Props) {
+  return <span className={className}>{formatMoney(amount, "EUR")}</span>;
 }

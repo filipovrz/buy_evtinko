@@ -8,7 +8,6 @@ import { Menu, X, ShoppingCart, User, Search, Shield, Heart } from "lucide-react
 import { cartCount, readCart } from "@/lib/cart";
 import { cn } from "@/lib/utils";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { CurrencySwitcher } from "@/components/CurrencySwitcher";
 import { useI18n } from "@/i18n/use-i18n";
 import { isStaffRole } from "@/lib/permissions";
 
@@ -76,7 +75,6 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-1 sm:gap-2">
-          <CurrencySwitcher />
           <LanguageSwitcher />
           <Link
             href="/catalog"

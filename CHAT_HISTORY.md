@@ -166,6 +166,26 @@ EN translation incomplete (~10%); footer not translated. Make everything English
 
 ---
 
-*(Ще се допълва с всяка следваща стъпка до края на чата.)*
+## 2026-12-16 — Coolice live, i18n, Coming soon, почивка
+
+### Контекст
+Сайтът е качен на Coolice (`buy-software.evtinko-bg.com`). Работа през SSH paste (без npm на хоста). Prisma engine path, KEEP-ALIVE, порт 3018. Account EN hotfix през chunk string replace. Coming soon + countdown в Settings — **броячът работи** (Filip оправи). Яд за `/coming-soon` при OFF toggle → route винаги рендерираше страницата; source вече redirect към `/` + `cs-gate.js`.
+
+### Потребител (~09:05–09:15)
+Почивка. Синхронизирай локално с онлайн; всички сейфове (чат, checkpoint, readme, …) тук и в `G:\Projects`. След почивка: всички описани точки **без реални плащания** (те за накрая).
+
+### Асистент — sync + сейф
+- Source: CS redirect OFF, layout Script (`cs-gate`, countdown, i18n-account), Settings default CS OFF
+- Docs: CHECKPOINT, README, TODO, SAVE, CHAT_HISTORY
+- Сейф копие: `G:\Projects\_SAFE_sell_app_2026-12-16`
+- Cursor store docs + internal backlog
+- След почивка ред: gate → rebuild → файлове → coupon/license/VAT docs → GDPR/SEO/reviews/newsletter; плащания last
+
+### Статус при пауза
+- Live UP · countdown OK · демо плащания · почивка
+
+---
+
+*(Ще се допълва след почивката.)*
 
 

@@ -53,6 +53,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           )}
         </Providers>
         <Script src="/i18n-account-fix.js" strategy="afterInteractive" />
+        <Script src="/cs-gate.js" strategy="afterInteractive" />
+        <Script src="/cs-countdown.js" strategy="afterInteractive" />
+        <Script src="/admin-countdown-settings.js" strategy="afterInteractive" />
       </body>
     </html>
   );

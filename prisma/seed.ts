@@ -321,12 +321,20 @@ async function main() {
   });
 
   const settings: Record<string, string> = {
+    coming_soon_enabled: "1",
+    coming_soon_title_en: "Coming soon",
+    coming_soon_title_bg: "Очаквайте скоро",
+    coming_soon_message_en:
+      "Buy Software by Auctions Evtinko Ltd. is preparing a secure digital store for software, apps and files. Online payments in EUR — card, PayPal and ePay.bg.",
+    coming_soon_message_bg:
+      "Buy Software от Auctions Evtinko Ltd. подготвя сигурен дигитален магазин за софтуер, апликации и файлове. Онлайн плащания в EUR — карта, PayPal и ePay.bg.",
+    coming_soon_eta_en: "We are finishing the catalog and payment setup.",
+    coming_soon_eta_bg: "Довършваме каталога и настройките за плащане.",
     site_tagline: "Digital store for software and files",
     support_email: "support@evtinko-bg.com",
     support_phone: "+359 000 000 000",
     company_address: "Bulgaria",
-    vat_note:
-      "Official currency: EUR (since 01.01.2026). BGN conversion until 31.12.2026. USD optional.",
+    vat_note: "Official currency: EUR. Card · PayPal · ePay.bg",
     footer_text: "© Auctions Evtinko Ltd. All rights reserved.",
   };
 

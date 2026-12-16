@@ -1,33 +1,45 @@
 # TODO — Buy Software (Auctions Evtinko Ltd.)
 
-Последна актуализация: 16 декември 2026 (Europe/Sofia) — deploy пакет
+Последна актуализация: 16 декември 2026 ~09:15 (Europe/Sofia) — пауза / sync
 
 ## Готово
 
 - [x] Next.js магазин (каталог, продукт, количка, checkout)
 - [x] Guest checkout + потребителски акаунт
-- [x] Плащания: Stripe, PayPal, ePay.bg + демо авто-одобрение
+- [x] Плащания в код: Stripe, PayPal, ePay.bg + демо авто-одобрение
 - [x] Сигурни download токени след PAID
 - [x] Админ панел + SUPERADMIN + права
 - [x] Email verify, PDF фактура, wishlist, 2FA, графики
-- [x] EUR + BGN dual price; EN/BG i18n
-- [x] Deploy пакет за Coolice (MySQL schema, INSTALL/RESTART, ZIP)
-- [x] DNS + SSL за buy-software.evtinko-bg.com (вече на Coolice)
-- [x] Локален prod smoke + демо плащане
+- [x] EUR + BGN dual price; EN/BG i18n (source)
+- [x] Deploy на Coolice · DNS/SSL · health 200 · порт 3018
+- [x] KEEP-ALIVE + Prisma engine path (без npm на хоста)
+- [x] Coming Soon + countdown в админ (Filip: броячът работи)
+- [x] Account EN live hotfix
+- [x] Локален sync + сейфове 16.12.2026 (почивка)
 
-## Следващи стъпки
+## След почивката — без реални плащания
 
-- [ ] Coolice: MySQL `evtinkof_buysoftware` + upload `sell_app-HOST.zip` + INSTALL
-- [ ] Cron KEEP-ALIVE
-- [ ] Потвърждение https://buy-software.evtinko-bg.com/api/health = 200
-- [ ] Реални ключове Stripe / PayPal / ePay.bg / SMTP / (по желание) Google/Facebook
-- [ ] Смяна на админ парола и `NEXTAUTH_SECRET` на хоста
-- [ ] `ENABLE_DEMO_PAYMENTS=false` + `NEXT_PUBLIC_ENABLE_DEMO=false` след реални ключове
-- [ ] Качване на реални файлове за продажба
-- [ ] Тест на реално плащане (малка сума)
+- [ ] `/coming-soon` при CS OFF → redirect `/` (live, ако още трябва)
+- [ ] Чист rebuild/deploy (source i18n + CS gate; без chunk hotfixes)
+- [ ] Реални продуктови файлове на хоста
+- [ ] Coupon usedCount при PAID (не при create)
+- [ ] License key само след PAID
+- [ ] ДДС редове / EIK във фактура (без платежни ключове)
+- [ ] Cookie consent + GDPR polish (privacy/terms EN+BG)
+- [ ] sitemap + robots + JSON-LD
+- [ ] Reviews UI (Prisma Review вече има)
+- [ ] Newsletter admin към Coming-soon абонати
+- [ ] Docs sync (DEPLOY порт/DB) · ротация админ/`NEXTAUTH_SECRET`
+- [ ] По желание: guest magic-link download, license pools, CDN, refund/revoke
+
+## За накрая (плащания)
+
+- [ ] Реални ключове Stripe / PayPal / ePay.bg
+- [ ] `ENABLE_DEMO_PAYMENTS=false` + `NEXT_PUBLIC_ENABLE_DEMO=false`
+- [ ] Webhook Stripe + ePay notify тест с малка сума
 
 ## Известни ограничения
 
-- На машината няма SSH ключ → агентът не качва сам на Coolice
-- Без платежни ключове работи само демо плащане
-- Без качени файлове download връща демо `.txt`
+- Агентът няма SSH ключ → хостът се пипа с paste от Филип
+- Без платежни ключове = само демо плащане
+- Без качени файлове download = демо `.txt`

@@ -45,7 +45,7 @@
 - Coming soon + countdown: Admin → Settings
 - Оперативен статус: **`CHECKPOINT.md`** · сейфове: **`SAVE.md`** · задачи: **`TODO.md`**
 
-След почивката (16.12.2026): виж CHECKPOINT — без реални платежни ключове до края.
+Почивка от 17.12.2026 ~03:17: пълен сейф в `sell_app` / `sell_app-HOST` / `all_project_check`. След почивка — CHECKPOINT (без реални платежни ключове до края).
 
 ---
 

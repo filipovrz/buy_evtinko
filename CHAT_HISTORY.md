@@ -185,6 +185,22 @@ EN translation incomplete (~10%); footer not translated. Make everything English
 
 ---
 
+## 2026-12-17 ~03:17 — пълен сейф / почивка
+
+### Потребител
+„Сейф навсякъде и на всичко … излизаме в почивка.“
+
+### Асистент
+- Обновени CHECKPOINT / SAVE / TODO / CHAT / `docs/PAUSE-2026-12-17.md`
+- Tree сейф: `sell_app\_SAFE_2026-12-17` · docs сейф: `sell_app-HOST\_SAFE_2026-12-17`
+- all_project_check: checkpoint-008 + chat-008
+- Без файлове в корена на `G:\Projects`
+
+### След почивка
+Както в CHECKPOINT — без реални плащания до края.
+
+---
+
 *(Ще се допълва след почивката.)*
 
 

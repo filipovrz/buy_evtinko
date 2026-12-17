@@ -1,5 +1,17 @@
 ﻿# SAVE — Buy Software
 
+## 2026-12-17 ~03:17 Europe/Sofia — пълен сейф / почивка
+
+- Live UP :3018 · countdown OK · демо плащания
+- Сейфове **само** в:
+  - `G:\Projects\sell_app\_SAFE_2026-12-17\` (+ docs в корена на проекта)
+  - `G:\Projects\sell_app-HOST\_SAFE_2026-12-17\`
+  - `G:\Projects\all_project_check\` → checkpoint-008 / chat-008
+- Pause note: `docs/PAUSE-2026-12-17.md`
+- След почивка: CHECKPOINT списък **без** реални плащания
+
+---
+
 ## 2026-12-16 ~09:15 Europe/Sofia — пауза / sync с live
 
 ### Какво е на живо

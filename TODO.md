@@ -1,6 +1,6 @@
 # TODO — Buy Software (Auctions Evtinko Ltd.)
 
-Последна актуализация: 16 декември 2026 ~09:15 (Europe/Sofia) — пауза / sync
+Последна актуализация: 17 декември 2026 ~03:17 (Europe/Sofia) — пълен сейф / почивка
 
 ## Готово
 
@@ -15,7 +15,8 @@
 - [x] KEEP-ALIVE + Prisma engine path (без npm на хоста)
 - [x] Coming Soon + countdown в админ (Filip: броячът работи)
 - [x] Account EN live hotfix
-- [x] Локален sync + сейфове 16.12.2026 (почивка)
+- [x] Локален sync + сейфове 16.12.2026
+- [x] Пълен сейф 17.12.2026 (~03:17) в sell_app / sell_app-HOST / all_project_check
 
 ## След почивката — без реални плащания
 
